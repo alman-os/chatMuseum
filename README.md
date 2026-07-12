@@ -1,8 +1,12 @@
 # chatMuseum
 
+![chatMuseum_icon-promo](chatMuseum_icon.png)
+
 Import your ChatGPT history into llama.cpp's webui — every conversation, every edit branch, intact and read-only.
 
 ChatGPT's `conversations.json` export stores each conversation as a tree: every edit and every regeneration is a branch. Most importers flatten that tree and mangle your history into phantom forks. llama.cpp's webui happens to store conversations as the *same kind of tree*, so nothing needs to be flattened — chatMuseum converts between the two formats losslessly, at any export size, in seconds. Your archive becomes a set of read-only "museum pieces" you can browse locally and fork onto a local model whenever you want to continue one.
+
+NOTE: This repo will be using llama-cpp, if you don't have llama-cpp, no problem, I got you fam. We already have [a repo here to start your LLM Local Workspace](https://github.com/alman-os/llm_local_workspace)
 
 ## Table of contents
 
@@ -20,6 +24,30 @@ ChatGPT's `conversations.json` export stores each conversation as a tree: every 
 - [License](#license)
 
 ## What this does
+
+---
+If you had a lot chats that were looking like this:
+![before-chatgpt-entire-sidepane-scroll-chats](chatgpt-webUI-screenshot_brandified.png)
+
+And got tired of finding a way to get your conversations.json to an accessible catalog
+
+ChatMuseum was created precisely to solve this with the existing llama-cpp wrapepo:
+![before-chatgpt-entire-sidepane-scroll-chats](llamaCpp-UI-screenshot_brandified.png)
+
+---
+
+
+0. be able to [run llama-cpp with any model](https://github.com/alman-os/llm_local_workspace)
+1. download or fork this repo and add a new folder with this project onto your repo folder.
+2. have your chatgpt_export.json, paste it on the repo folder.
+![starter-repo-with-conversations-json](chatMuseum_repo_folder-has-the-exportedJSON-for-Claude-to-work-on-it_brandified.png)
+3. Ask Claude Fable to import-the-skill, read this project and verify the plan, ensuring that everything is ready to go.
+Very useful, let Fable know your end-goal='[get chatMuseum running to get your json into compatible jsonl that you will be able to import as zip file to llama-cpp while preserving your chats and honoring the llama-cpp-schema]'
+4. After a couple of minutes and python scripts, (depending how many MBs your export is) you will have the .zips ready to import to llama-cpp.
+5. Your ChatGPT conversations will show up on llama-cpp locally on your computer, no lags or delays. <br>
+*BONUS*: You can use [raccoon Sanitizer pipeline (llama-cpp-compatible)](https://github.com/alman-os/raccoon-sanitizer-chat-cleaner) to capture these chats and manage from there! (note: if you want to continue an old chat: to continue, press anywhere on the conversation and fork(branch) it so that your-local-model can pick up from there. remember that if its a very long chat, it's carrying-a-lot-of-tokens. This version is not having a long-conversation-compacter-function. )
+![chatMuseum-ready-output-AOS-folder](chatMuseum_AOS_folder-has-the-output-for-llamaCpp_brandified.png)
+---
 
 - Converts a ChatGPT export (`conversations.json`, any size — streamed one conversation at a time, ~2 s per 160 MB) into one `.jsonl` file per conversation in the llama.cpp webui's own import format
 - Preserves the full branch tree: edits, regenerations, sibling order, timestamps, and per-message model attribution (`gpt-4o`, `o3`, …)
@@ -132,6 +160,9 @@ Everything runs locally. No network calls, no telemetry, no accounts. Your expor
 ## Contributing
 
 Issues and PRs welcome. The most valuable report: run Pass A and paste the `unknown_content_types` list from your coverage report — ChatGPT adds new content types regularly (`sonic_webpage`, `app_pairing_content`, and `super_widget` were all found this way), and each one needs a keep-or-drop decision. Also interesting: importers for other sources (Claude, Claude Code, Cursor) targeting the same canonical format. Contributions are accepted under the project license below.
+
+credits to [@queelius](https://github.com/queelius/ctk/releases/tag/v2.20.0) for the concept inspiration.
+You can check out [ctk_main](https://github.com/queelius/ctk/releases/tag/v2.20.0), their main purpose is parsing for purpose of embedding. Here we are doing parsing to have a ChatMuseum you can easily visit back and forth.
 
 ## License
 
