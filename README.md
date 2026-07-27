@@ -6,6 +6,8 @@ Import your ChatGPT history into llama.cpp's webui — every conversation, every
 
 ChatGPT's `conversations.json` export stores each conversation as a tree: every edit and every regeneration is a branch. Most importers flatten that tree and mangle your history into phantom forks. llama.cpp's webui happens to store conversations as the *same kind of tree*, so nothing needs to be flattened — chatMuseum converts between the two formats losslessly, at any export size, in seconds. Your archive becomes a set of read-only "museum pieces" you can browse locally and fork onto a local model whenever you want to continue one.
 
+BONUS: Includes a .skill so that you can ask Codex/ChatGPT to help you set this up, in case you need that assist. 😎
+
 NOTE: This repo will be using llama-cpp, if you don't have llama-cpp, no problem, I got you fam. We already have [a repo here to start your LLM Local Workspace](https://github.com/alman-os/llm_local_workspace)
 
 ## Table of contents
